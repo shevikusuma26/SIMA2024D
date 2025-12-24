@@ -1,0 +1,69 @@
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="16x16 32x32" href="gambar7.png"> <!-- Relative path, PNG type, sizes standard -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMA 2024D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">SIMA 2024D</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tentang.html" class="active">Tentang</a></li>
+          <!-- Dropdown "Aktivitas" – Gabungan Jadwal, Pengumuman, Galeri, Anggota Kelas -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Aktivitas</a>
+            <ul class="dropdown-menu">
+              <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+              <li><a href="pengumuman.html">Pengumuman</a></li>
+              <li><a href="galeri.html">Galeri</a></li>
+              <li><a href="anggota.html">Anggota Kelas</a></li>
+              <li><a href="task.html">My Task List</a></li>
+            </ul>
+          </li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <button class="mode-toggle" id="mode-toggle" onclick="toggleMode()">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- About Hero (Modern Intro – Subtle Accent Line) -->
+    <section class="about-hero fade-in">
+      <h1 class="about-title">Tentang Kelas 2024D</h1>
+      <p class="about-desc">Kelas 2024D adalah angkatan baru di Program Studi Manajemen Informatika, Fakultas Vokasi, Universitas Negeri Surabaya (UNESA). Kami fokus pada pengelolaan informasi berbasis teknologi untuk mendukung karir di era digital.</p>
+    </section>
+
+    <!-- About Cards (Minimalis Grid – Staggered Entry, Clean Border) -->
+    <div class="about-grid">
+      <div class="about-card fade-in" style="animation-delay: 0.2s;">
+        <h2 class="card-title">Tujuan SIMA 2024D</h2>
+        <p class="card-desc">Menyediakan platform terintegrasi untuk informasi akademik, memudahkan mahasiswa mengakses jadwal, kontak, dan pengumuman tanpa ribet.</p>
+      </div>
+
+      <div class="about-card fade-in" style="animation-delay: 0.4s;">
+        <h2 class="card-title">Visi & Misi</h2>
+        <p class="card-desc"><strong>Visi:</strong> Menjadi kelas unggulan di bidang manajemen informatika.<br><strong>Misi:</strong> Meningkatkan kolaborasi dan prestasi akademik melalui teknologi.</p>
+      </div>
+
+      <div class="about-card fade-in" style="animation-delay: 0.6s;">
+        <h2 class="card-title">Motto Prodi</h2>
+        <p class="card-desc">Triasca Himafortic!</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Prodi Manajemen Informatika – UNESA. Dibuat oleh Kelompok 9 Kelas 2024D.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

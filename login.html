@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="16x16 32x32" href="gambar7.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Login - SIMA 2024D</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), #e7f3ff);
+      padding: 1rem;
+    }
+    
+    .login-card {
+      background: var(--bg-card);
+      padding: 3rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-hover);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    
+    .login-logo {
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    
+    .login-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+    
+    .login-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .form-group {
+      text-align: left;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem;
+      transition: var(--transition);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-sizing: border-box;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    }
+    
+    .login-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 1rem;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 1rem;
+      width: 100%;
+    }
+    
+    .login-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    .login-btn:disabled {
+      background: var(--secondary);
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .login-error {
+      color: #dc3545;
+      background: rgba(220, 53, 69, 0.1);
+      padding: 0.75rem;
+      border-radius: var(--radius);
+      margin-top: 1rem;
+      display: none;
+      border: 1px solid rgba(220, 53, 69, 0.2);
+    }
+    
+    .demo-info {
+      background: rgba(0, 123, 255, 0.1);
+      padding: 1rem;
+      border-radius: var(--radius);
+      margin-top: 1.5rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    
+    .fallback-section {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: rgba(255, 193, 7, 0.1);
+      border-radius: var(--radius);
+      border-left: 4px solid #ffc107;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card fade-in">
+      <div class="login-logo">SIMA 2024D</div>
+      <h1 class="login-title">Login Sistem Informasi Akademik</h1>
+      <p class="login-subtitle">Masukkan NIM dan password Anda</p>
+      
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="nim"><strong>NIM</strong></label>
+          <input type="text" id="nim" name="nim" placeholder="Masukkan NIM Anda" >
+        </div>
+        
+        <div class="form-group">
+          <label for="password"><strong>Password</strong></label>
+          <input type="password" id="password" name="password" placeholder="Masukkan password" >
+        </div>
+        
+        <div id="login-error" class="login-error">
+          Terjadi kesalahan. Coba lagi.
+        </div>
+        
+        <button type="submit" class="login-btn" id="login-button">Masuk</button>
+      </form>
+      </div>
+    </div>
+  </div>
+
+<script>
+    // Data fallback users dari database (sesuai dengan setup_database.py)
+    const fallbackUsers = [
+        { nim: '24091397105', name: 'Muhammad Ikbar Nur Irsyad', password: 'password123' },
+        { nim: '24091397106', name: 'Muhammad Ibnu Tsalits', password: 'password123' },
+        { nim: '24091397107', name: 'Shevi Kusuma Wardani', password: 'password123' },
+        { nim: '24091397108', name: 'Janatul Fitri', password: 'password123' },
+        { nim: '24091397109', name: 'Nuria Fatih Annisa', password: 'password123' },
+        { nim: '24091397110', name: 'Fikro Nabila', password: 'password123' },
+        { nim: '24091397112', name: 'Sindy Febriana', password: 'password123' },
+        { nim: '24091397113', name: 'Septiana Dwi Lestari', password: 'password123' },
+        { nim: '24091397115', name: 'Risqon Abdy Pratama', password: 'password123' },
+        { nim: '24091397117', name: 'Fitrya Chalifatus Zahro', password: 'password123' },
+        { nim: '24091397118', name: 'Agnesia Hega Putri', password: 'password123' },
+        { nim: '24091397119', name: 'Zaldi Putra Pradani', password: 'password123' },
+        { nim: '24091397120', name: 'El Syifa Sawitri', password: 'password123' },
+        { nim: '24091397122', name: 'Tesalonika Agri Uli Elisabeth Hutajulu', password: 'password123' },
+        { nim: '24091397123', name: 'Anggun Amaylia Abdillah', password: 'password123' },
+        { nim: '24091397125', name: 'Anatoly Aquila Katimin', password: 'password123' },
+        { nim: '24091397126', name: 'Allen Deviana Ayu', password: 'password123' },
+        { nim: '24091397127', name: 'Nur Isma Ulaiyah', password: 'password123' },
+        { nim: '24091397128', name: 'Alida Nayla Faizah', password: 'password123' },
+        { nim: '24091397129', name: 'Firman Ardiansyah', password: 'password123' },
+        { nim: '24091397131', name: 'Naufal Ihsan Awari', password: 'password123' },
+        { nim: '24091397134', name: 'Pramudya Danish Ersyandi', password: 'password123' },
+        { nim: '24091397135', name: 'Muhammad Musonnif Aminuddin', password: 'password123' },
+        { nim: '24091397136', name: 'Alifah Nurul Fitriyani', password: 'password123' },
+        { nim: '24091397137', name: 'Syafira Aulia Hidayat', password: 'password123' },
+        { nim: '24091397138', name: 'Aditya Nur Firmansyah', password: 'password123' }
+    ];
+
+    // Fungsi fallback login yang menggunakan semua user
+    function fallbackLogin(nim, password) {
+        // Cari user berdasarkan NIM
+        const user = fallbackUsers.find(u => u.nim === nim);
+        
+        if (user) {
+            // Verifikasi password
+            if (user.password === password) {
+                localStorage.setItem('userLoggedIn', 'true');
+                localStorage.setItem('userNIM', user.nim);
+                localStorage.setItem('userName', user.name);
+                return { success: true, user: user };
+            } else {
+                return { 
+                    success: false, 
+                    message: 'Password salah! Gunakan password: password123' 
+                };
+            }
+        } else {
+            // Jika NIM tidak ditemukan, tampilkan daftar NIM yang tersedia
+            const availableNIMs = fallbackUsers.map(u => u.nim).join(', ');
+            return { 
+                success: false, 
+                message: `NIM tidak ditemukan! NIM yang tersedia: ${availableNIMs}` 
+            };
+        }
+    }
+
+    // Fungsi untuk login dengan API
+    async function loginWithAPI(nim, password) {
+      try {
+        const response = await fetch('http://localhost:5000/api/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            nim: nim,
+            password: password
+          })
+        });
+        
+        return await response.json();
+      } catch (error) {
+        console.error('API Error:', error);
+        return { success: false, message: 'Tidak dapat terhubung ke server' };
+      }
+    }
+
+    // Fungsi untuk menggunakan login darurat
+    function useFallbackLogin() {
+      const nim = document.getElementById('nim').value.trim();
+      const password = document.getElementById('password').value.trim();
+      
+      const result = fallbackLogin(nim, password);
+      if (result.success) {
+        window.location.href = 'index.html';
+      } else {
+        alert(result.message);
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const nim = document.getElementById('nim').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorDiv = document.getElementById('login-error');
+      const loginBtn = document.getElementById('login-button');
+      
+      // Reset error
+      errorDiv.style.display = 'none';
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Memproses...';
+      
+      try {
+        // Coba login ke Flask API terlebih dahulu
+        const data = await loginWithAPI(nim, password);
+        
+        if (data.success) {
+          // Login berhasil via API
+          localStorage.setItem('userLoggedIn', 'true');
+          localStorage.setItem('userNIM', data.user.nim);
+          localStorage.setItem('userName', data.user.name);
+          window.location.href = 'index.html';
+        } else {
+          // Jika API gagal, coba fallback
+          console.log('API failed, trying fallback...');
+          const fallbackResult = fallbackLogin(nim, password);
+          if (fallbackResult.success) {
+            window.location.href = 'index.html';
+          } else {
+            errorDiv.textContent = data.message || fallbackResult.message || 'Login gagal!';
+            errorDiv.style.display = 'block';
+          }
+        }
+      } catch (error) {
+        console.error('Login error:', error);
+        // Jika semua gagal, coba fallback
+        const fallbackResult = fallbackLogin(nim, password);
+        if (fallbackResult.success) {
+          window.location.href = 'index.html';
+        } else {
+          errorDiv.textContent = 'Terjadi kesalahan. Gunakan login darurat atau pastikan server berjalan.';
+          errorDiv.style.display = 'block';
+        }
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Masuk';
+      }
+    });
+
+    // Auto-fill untuk testing
+    console.log('Fallback users loaded:', fallbackUsers.length, 'users available');
+</script>
+</body>
+</html>

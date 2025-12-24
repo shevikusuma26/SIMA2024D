@@ -1,0 +1,93 @@
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="16x16 32x32" href="gambar7.png"> <!-- Relative path, PNG type, sizes standard -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>SIMA 2024D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">SIMA 2024D</div>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <!-- Dropdown "Aktivitas" – Gabungan Jadwal, Pengumuman, Galeri, Anggota Kelas -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Aktivitas</a>
+            <ul class="dropdown-menu">
+              <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+              <li><a href="pengumuman.html">Pengumuman</a></li>
+              <li><a href="galeri.html">Galeri</a></li>
+              <li><a href="anggota.html">Anggota Kelas</a></li>
+              <li><a href="task.html">My Task List</a></li>
+            </ul>
+          </li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <button class="mode-toggle" id="mode-toggle" onclick="toggleMode()">🌙</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero fade-in">
+    <div class="container">
+      <h1>Sistem Informasi Akademik Kelas 2024D</h1>
+      <h4>Prodi Manajemen Informatika UNESA. Memberikan layanan informasi akademik untuk mahasiswa Kelas 2024D, mencakup jadwal kuliah, anggota kelas, dan kontak admin prodi.</p>
+      <div class="btn-group">
+        <a href="jadwal.html" class="btn">Lihat Jadwal</a>
+        <a href="kontak.html" class="btn">Hubungi Admin</a>
+      </div>
+
+
+  <!-- Statistik Ringkas (Modern Minimalis: Glass Cards, Staggered Entry, JS Counter) -->
+<div class="stats">
+  <div class="stat fade-in" style="animation-delay: 0s;">
+    <h3 id="stat-mk">12</h3>
+    <p>Mata Kuliah</p>
+    <span class="stat-accent"></span> <!-- Minimal line accent -->
+  </div>
+  <div class="stat fade-in" style="animation-delay: 0.2s;">
+    <h3 id="stat-anggota">26</h3>
+    <p>Anggota Kelas</p>
+    <span class="stat-accent"></span>
+  </div>
+  <div class="stat fade-in" style="animation-delay: 0.4s;">
+    <h3 id="stat-pengumuman">5</h3>
+    <p>Pengumuman</p>
+    <span class="stat-accent"></span>
+  </div>
+</div>
+
+  <main class="container">
+    <section class="card fade-in">
+      <h2>Selamat Datang di SIMA 2024D</h2>
+      <p>Platform ini dibuat untuk memberikan layanan informasi akademik bagi mahasiswa Kelas 2024D Prodi Manajemen Informatika UNESA, mencakup jadwal kuliah, daftar anggota, pengumuman terbaru, galeri kegiatan, chat anonim, dan kontak admin prodi.</p>
+      
+      <!-- Teaser Pengumuman Penting atau Info Terbaru (dari data JS) -->
+      <div class="teaser fade-in">
+        <h3>Pengumuman Penting</h3>
+        <p>📢 UTS dimulai tanggal 13 Oktober 2025! Cek detail lengkap di <a href="pengumuman.html">halaman pengumuman</a>.</p>
+        <p><em>Update terbaru: Pengumpulan tugas besar Pemrograman Web maksimal 18 Oktober.</em></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Prodi Manajemen Informatika – UNESA.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+// Cek jika user belum login, redirect ke login
+if (localStorage.getItem('userLoggedIn') !== 'true') {
+    window.location.href = 'login.html';
+}
+</script>
+</body>
+</html>

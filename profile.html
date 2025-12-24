@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" sizes="16x16 32x32" href="gambar7.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Edit Profil - SIMA 2024D</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === VARIABLES & RESET === */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-rgb: 37, 99, 235;
+            --bg-card: #ffffff;
+            --border: #e5e7eb;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: #f8fafc;
+        }
+
+        /* === PROFILE HERO SECTION === */
+        .profile-hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: var(--radius);
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .profile-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .profile-avatar-hero {
+            width: 120px;
+            height: 120px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: white;
+            margin: 0 auto 1.5rem;
+            border: 4px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .profile-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .profile-hero p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* === PROFILE LAYOUT === */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .profile-sidebar {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+            border: 1px solid var(--border);
+        }
+
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* === PROFILE CARDS === */
+        .profile-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .profile-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-card h3 {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.25rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .profile-card h3::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* === USER INFO SIDEBAR === */
+        .user-info-sidebar {
+            text-align: center;
+        }
+
+        .profile-avatar-large {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: white;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .user-info-sidebar h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .user-nim {
+            font-size: 1rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .user-email {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* === USER STATS === */
+        .user-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.25rem 0.75rem;
+            background: rgba(var(--primary-rgb), 0.05);
+            border-radius: var(--radius);
+            transition: var(--transition);
+            border: 1px solid rgba(var(--primary-rgb), 0.1);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-2px);
+            background: rgba(var(--primary-rgb), 0.08);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            line-height: 1.2;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.3rem;
+            font-weight: 500;
+        }
+
+        /* === FORM STYLING === */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-full-width {
+            grid-column: 1 / -1;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-group label::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            padding: 1rem 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
+            transform: translateY(-1px);
+        }
+
+        .input-group input:read-only {
+            background-color: #f9fafb;
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* === PASSWORD STRENGTH === */
+        .password-strength {
+            margin-top: 0.5rem;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        .strength-weak { background: #dc3545; }
+        .strength-medium { background: #ffc107; }
+        .strength-strong { background: #28a745; }
+        .strength-very-strong { background: #20c997; }
+
+        /* === PREFERENCES GRID === */
+        .preferences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .preference-card {
+            background: rgba(var(--primary-rgb), 0.03);
+            padding: 1.75rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .preference-card:hover {
+            background: rgba(var(--primary-rgb), 0.06);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .preference-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .preference-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .preference-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .preference-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* === SWITCH TOGGLE === */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+            margin-left: auto;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--border);
+            transition: var(--transition);
+            border-radius: 28px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: var(--transition);
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* === BUTTON STYLING === */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-save {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-save:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 2px solid var(--border);
+            padding: 1rem 2rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-cancel:hover {
+            background: var(--border);
+            color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 1024px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .preferences-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .profile-card {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-hero {
+                padding: 2rem 0;
+            }
+            
+            .profile-avatar-hero {
+                width: 100px;
+                height: 100px;
+                font-size: 2rem;
+            }
+            
+            .profile-hero h1 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">SIMA 2024D</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tentang.html">Tentang</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Aktivitas</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+                            <li><a href="pengumuman.html">Pengumuman</a></li>
+                            <li><a href="galeri.html">Galeri</a></li>
+                            <li><a href="anggota.html">Anggota Kelas</a></li>
+                            <li><a href="task.html">My Task List</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="chat.html">Chat</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+            </nav>
+            <button class="mode-toggle" id="mode-toggle" onclick="toggleMode()">🌙</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+<!-- Ganti Hero Section dengan yang lebih interaktif -->
+<section class="profile-hero fade-in">
+    <div class="profile-hero-content">
+        <div class="profile-avatar-container">
+            <div class="profile-avatar-hero" id="hero-avatar">
+                <!-- Avatar akan diisi JavaScript -->
+            </div>
+            <button class="avatar-edit-btn" onclick="document.getElementById('profile-picture-input').click()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+            </button>
+        </div>
+        <h1>Kelola Profil Anda</h1>
+    </div>
+</section>
+
+<!-- Tambahkan input file hidden untuk upload foto -->
+<input type="file" id="profile-picture-input" accept="image/*" style="display: none;">
+</section>
+        </section>
+            <!-- Main Content -->
+            <div class="profile-main">
+                <!-- Informasi Pribadi -->
+                <section class="profile-card fade-in">
+                    <div class="profile-card-header">
+                        <h3>Informasi Pribadi</h3>
+                    </div>
+                    <form id="profile-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="edit-name">Nama Lengkap</label>
+                                <input type="text" id="edit-name" placeholder="Masukkan nama lengkap Anda" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="edit-nim">NIM</label>
+                                <input type="text" id="edit-nim" placeholder="Nomor Induk Mahasiswa" readonly>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="edit-email">Alamat Email</label>
+                                <input type="email" id="edit-email" placeholder="email@example.com">
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="edit-phone">Nomor Telepon</label>
+                                <input type="tel" id="edit-phone" placeholder="+62 xxx-xxxx-xxxx">
+                            </div>
+                            
+                            <div class="input-group form-full-width">
+                                <label for="edit-bio">Bio / Deskripsi Diri</label>
+                                <textarea id="edit-bio" rows="4" placeholder="Ceritakan sedikit tentang diri dan minat Anda..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button type="submit" class="btn-save">
+                                <span></span>
+                                Simpan Perubahan
+                            </button>
+                            <button type="button" class="btn-cancel" onclick="resetProfileForm()">
+                                Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Keamanan Akun -->
+                <section class="profile-card fade-in">
+                    <div class="profile-card-header">
+                        <h3>Keamanan Akun</h3>
+                    </div>
+                    <form id="password-form">
+                        <div class="form-grid">
+                            <div class="input-group">
+                                <label for="current-password">Password Saat Ini</label>
+                                <input type="password" id="current-password" placeholder="Masukkan password saat ini" required>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="new-password">Password Baru</label>
+                                <input type="password" id="new-password" placeholder="Minimal 6 karakter" required minlength="6">
+                                <div class="password-strength">
+                                    <div class="password-strength-bar" id="password-strength-bar"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label for="confirm-password">Konfirmasi Password</label>
+                                <input type="password" id="confirm-password" placeholder="Ketik ulang password baru" required>
+                            </div>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button type="submit" class="btn-save">
+                                <span></span>
+                                Ganti Password
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Preferensi -->
+                <section class="profile-card fade-in">
+                    <div class="profile-card-header">
+                        <h3>Preferensi</h3>
+                    </div>
+                    <div class="preferences-grid">
+                        <div class="preference-card" onclick="togglePreference('notifications')">
+                            <div class="preference-header">
+                                <div class="preference-icon">📢</div>
+                                <h4 class="preference-title">Notifikasi</h4>
+                                <label class="switch">
+                                    <input type="checkbox" id="pref-notifications" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <p class="preference-description">Terima notifikasi email untuk pengumuman dan deadline tugas</p>
+                        </div>
+                        
+                        <div class="preference-card" onclick="togglePreference('reminders')">
+                            <div class="preference-header">
+                                <div class="preference-icon">⏰</div>
+                                <h4 class="preference-title">Pengingat</h4>
+                                <label class="switch">
+                                    <input type="checkbox" id="pref-reminders" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <p class="preference-description">Pengingat otomatis untuk deadline tugas yang mendekat</p>
+                        </div>
+                    <!-- Tambahkan di profile-main setelah section Preferensi -->
+    </div>
+</section>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Prodi Manajemen Informatika – UNESA.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

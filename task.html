@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="16x16 32x32" href="gambar7.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>My Task List - SIMA 2024D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">SIMA 2024D</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Aktivitas</a>
+            <ul class="dropdown-menu">
+              <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+              <li><a href="pengumuman.html">Pengumuman</a></li>
+              <li><a href="galeri.html">Galeri</a></li>
+              <li><a href="anggota.html">Anggota Kelas</a></li>
+              <li><a href="task.html" class="active">My Task List</a></li>
+            </ul>
+          </li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <button class="mode-toggle" id="mode-toggle" onclick="toggleMode()">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card fade-in">
+      <h2>My Task List</h2>
+      <p>Kelola tugas-tugas kuliah Anda dengan mudah. Tambah tugas baru, atur deadline, dan pantau progress pengerjaan.</p>
+      
+      <!-- Form Tambah Tugas -->
+      <div class="task-form-section">
+        <h3>Tambah Tugas Baru</h3>
+        <form id="task-form" class="task-form">
+          <div class="form-group">
+            <label for="task-title">Judul Tugas</label>
+            <input type="text" id="task-title" placeholder="Masukkan judul tugas..." required>
+          </div>
+          
+          <div class="form-group">
+            <label for="task-description">Deskripsi (Opsional)</label>
+            <textarea id="task-description" rows="3" placeholder="Deskripsi tugas..."></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="task-deadline">Deadline</label>
+            <input type="date" id="task-deadline" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="task-priority">Prioritas</label>
+            <select id="task-priority">
+              <option value="low">Rendah</option>
+              <option value="medium" selected>Sedang</option>
+              <option value="high">Tinggi</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn">Tambah Tugas</button>
+        </form>
+      </div>
+      
+      <!-- Statistik Tugas -->
+      <div class="task-stats">
+        <div class="stat-card">
+          <h4 id="total-tasks">0</h4>
+          <p>Total Tugas</p>
+        </div>
+        <div class="stat-card">
+          <h4 id="pending-tasks">0</h4>
+          <p>Belum Selesai</p>
+        </div>
+        <div class="stat-card">
+          <h4 id="completed-tasks">0</h4>
+          <p>Selesai</p>
+        </div>
+        <div class="stat-card urgent">
+          <h4 id="urgent-tasks">0</h4>
+          <p>Mendekati Deadline</p>
+        </div>
+      </div>
+      
+      <!-- Filter dan Pencarian -->
+      <div class="task-controls">
+        <input type="text" id="task-search" placeholder="Cari tugas...">
+        <select id="task-filter">
+          <option value="all">Semua Tugas</option>
+          <option value="pending">Belum Selesai</option>
+          <option value="completed">Selesai</option>
+          <option value="urgent">Mendekati Deadline</option>
+        </select>
+      </div>
+      
+      <!-- Daftar Tugas -->
+      <div class="task-lists">
+        <!-- Tugas Belum Selesai -->
+        <div class="task-list pending-tasks">
+          <h3>Tugas Belum Selesai</h3>
+          <div id="pending-tasks-container" class="tasks-container">
+            <!-- Tugas akan dimuat di sini via JavaScript -->
+          </div>
+        </div>
+        
+        <!-- Tugas Selesai -->
+        <div class="task-list completed-tasks">
+          <h3>Tugas Selesai</h3>
+          <div id="completed-tasks-container" class="tasks-container">
+            <!-- Tugas akan dimuat di sini via JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Prodi Manajemen Informatika – UNESA.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="tasks.js"></script>
+</body>
+</html>

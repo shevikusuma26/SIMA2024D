@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="16x16 32x32" href="gambar7.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>SIMA 2024D - Pengumuman</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Animasi untuk pengumuman */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .slide-in-left {
+      animation: slideInLeft 0.5s ease forwards;
+    }
+    
+    /* Styling pengumuman sesuai desain awal */
+    .announcements {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      margin: 25px 0;
+    }
+    
+    .announcement-item {
+      background: linear-gradient(135deg, var(--card-bg) 0%, rgba(255,255,255,0.05) 100%);
+      border-radius: 15px;
+      padding: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .announcement-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--primary), var(--accent));
+      border-radius: 5px 0 0 5px;
+    }
+    
+    .announcement-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+      border-color: var(--primary);
+    }
+    
+    .announcement-item:hover::before {
+      width: 7px;
+    }
+    
+    /* Header dengan badge tanggal */
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+      position: relative;
+    }
+    
+    .announcement-title {
+      font-size: 1.3em;
+      font-weight: 700;
+      color: var(--text-color);
+      margin: 0;
+      padding-right: 10px;
+      line-height: 1.4;
+      flex: 1;
+    }
+    
+    .announcement-title::before {
+      content: '📢';
+      margin-right: 10px;
+      font-size: 1em;
+    }
+    
+    /* Badge tanggal */
+    .date-badge {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 25px;
+      font-size: 0.85em;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(var(--primary-rgb, 52, 152, 219), 0.3);
+      transition: all 0.3s ease;
+    }
+    
+    .announcement-item:hover .date-badge {
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(var(--primary-rgb, 52, 152, 219), 0.4);
+    }
+    
+    /* Konten pengumuman */
+    .announcement-content {
+      color: var(--text-color);
+      line-height: 1.7;
+      margin: 15px 0;
+      font-size: 1.05em;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 15px;
+      border-radius: 10px;
+      border-left: 3px solid rgba(var(--primary-rgb, 52, 152, 219), 0.3);
+    }
+    
+    /* Meta informasi */
+    .announcement-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-secondary);
+      font-size: 0.85em;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+    
+    .announcement-id {
+      background: rgba(var(--primary-rgb, 52, 152, 219), 0.1);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-family: 'Courier New', monospace;
+    }
+    
+    /* Empty state styling */
+    .empty-state {
+      text-align: center;
+      padding: 60px 30px;
+      color: var(--text-secondary);
+      background: linear-gradient(135deg, var(--card-bg) 0%, rgba(255,255,255,0.05) 100%);
+      border-radius: 15px;
+      border: 2px dashed rgba(255, 255, 255, 0.1);
+      animation: fadeIn 0.8s ease;
+    }
+    
+    .empty-state-icon {
+      font-size: 4em;
+      margin-bottom: 20px;
+      opacity: 0.5;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .empty-state h3 {
+      color: var(--text-color);
+      margin-bottom: 10px;
+      font-size: 1.4em;
+    }
+    
+    /* Loading animation */
+    .loading {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    
+    .loading-spinner {
+      display: inline-block;
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(var(--primary-rgb, 52, 152, 219), 0.3);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 1s ease-in-out infinite;
+      margin-bottom: 20px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Error state */
+    .error-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, rgba(255, 0, 0, 0.1) 0%, rgba(255, 0, 0, 0.05) 100%);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 0, 0, 0.2);
+      animation: slideInLeft 0.5s ease;
+    }
+    
+    .error-icon {
+      font-size: 3em;
+      margin-bottom: 15px;
+      color: #ff4444;
+    }
+    
+    /* Refresh button styling */
+    .refresh-btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95em;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(var(--primary-rgb, 52, 152, 219), 0.3);
+    }
+    
+    .refresh-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(var(--primary-rgb, 52, 152, 219), 0.4);
+    }
+    
+    .refresh-btn:active {
+      transform: translateY(0);
+    }
+    
+    /* Counter styling */
+    .announcements-counter {
+      text-align: center;
+      margin: 30px 0;
+      padding: 15px;
+      background: linear-gradient(135deg, rgba(var(--primary-rgb, 52, 152, 219), 0.1) 0%, rgba(255,255,255,0.05) 100%);
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      animation: fadeIn 0.8s ease;
+    }
+    
+    .counter-number {
+      font-size: 2em;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 5px;
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .announcement-header {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .date-badge {
+        align-self: flex-start;
+      }
+      
+      .announcement-item {
+        padding: 20px;
+      }
+      
+      .announcement-content {
+        padding: 12px;
+        font-size: 1em;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .announcement-item {
+        padding: 15px;
+      }
+      
+      .announcement-title {
+        font-size: 1.2em;
+      }
+      
+      .announcement-meta {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">SIMA 2024D</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <li class="dropdown active">
+            <a href="#" class="dropdown-toggle">Aktivitas</a>
+            <ul class="dropdown-menu">
+              <li><a href="jadwal.html">Jadwal Kuliah</a></li>
+              <li><a href="pengumuman.html" class="active">Pengumuman</a></li>
+              <li><a href="galeri.html">Galeri</a></li>
+              <li><a href="anggota.html">Anggota Kelas</a></li>
+              <li><a href="task.html">My Task List</a></li>
+            </ul>
+          </li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <button class="mode-toggle" id="mode-toggle" onclick="toggleMode()">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card fade-in">
+      <div class="section-header slide-in-left" style="animation-delay: 0.2s;">
+        <h2>Pengumuman Terbaru</h2>
+      </div>
+      
+      <!-- Container utama untuk pengumuman -->
+      <div id="announcements-container">
+        <!-- Loading state -->
+        <div id="loading-state" class="loading">
+          <div class="loading-spinner"></div>
+          <p>Memuat pengumuman...</p>
+        </div>
+      </div>
+      
+      <!-- Counter akan ditampilkan setelah data dimuat -->
+      <div id="announcements-counter" class="announcements-counter" style="display: none;">
+        <span class="counter-number" id="counter-number">0</span>
+        <span>pengumuman tersedia</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Prodi Manajemen Informatika – UNESA. Dibuat oleh Kelompok 9 Kelas 2024D.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Fungsi untuk escape HTML (security)
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+    }
+    
+    // Format tanggal ke format Indonesia yang cantik
+    function formatBeautifulDate(dateString) {
+      if (!dateString) return '';
+      
+      const date = new Date(dateString);
+      const now = new Date();
+      const diffTime = Math.abs(now - date);
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      
+      // Jika hari ini
+      if (diffDays === 0) {
+        return 'Hari ini';
+      }
+      // Jika kemarin
+      else if (diffDays === 1) {
+        return 'Kemarin';
+      }
+      // Jika dalam 7 hari terakhir
+      else if (diffDays < 7) {
+        const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+        return days[date.getDay()];
+      }
+      // Format normal
+      else {
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+      }
+    }
+    
+    // Format waktu yang lengkap
+    function formatFullDateTime(dateString) {
+      if (!dateString) return '';
+      const date = new Date(dateString);
+      const options = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      };
+      return date.toLocaleDateString('id-ID', options);
+    }
+    
+    // Load pengumuman dari database
+    async function loadAnnouncements() {
+      const container = document.getElementById('announcements-container');
+      const counter = document.getElementById('announcements-counter');
+      const counterNumber = document.getElementById('counter-number');
+      const loadingState = document.getElementById('loading-state');
+      
+      try {
+        // Tampilkan loading
+        loadingState.style.display = 'block';
+        container.innerHTML = '';
+        counter.style.display = 'none';
+        
+        // Fetch data dari API
+        const response = await fetch('pengumuman.php');
+        const data = await response.json();
+        
+        // Sembunyikan loading
+        loadingState.style.display = 'none';
+        
+        if (data.success && data.data && data.data.length > 0) {
+          // Render pengumuman dengan animasi bertahap
+          const announcementsDiv = document.createElement('div');
+          announcementsDiv.className = 'announcements';
+          
+          data.data.forEach((item, index) => {
+            // Delay animasi untuk efek bertahap
+            const delay = index * 0.1;
+            
+            const announcement = document.createElement('div');
+            announcement.className = 'announcement-item fade-in-up';
+            announcement.style.animationDelay = `${delay}s`;
+            announcement.style.opacity = '0';
+            
+            announcement.innerHTML = `
+              <div class="announcement-header">
+                <h3 class="announcement-title">${escapeHtml(item.judul)}</h3>
+                <div class="date-badge">
+                  ${formatBeautifulDate(item.tanggal)}
+                </div>
+              </div>
+              <div class="announcement-content">
+                ${escapeHtml(item.isi).replace(/\n/g, '<br>')}
+              </div>
+              <div class="announcement-meta">
+                <span class="announcement-id">ID: ${item.id}</span>
+                <small>Diposting: ${formatFullDateTime(item.created_at)}</small>
+              </div>
+            `;
+            
+            announcementsDiv.appendChild(announcement);
+            
+            // Trigger animasi setelah element ditambahkan
+            setTimeout(() => {
+              announcement.style.opacity = '1';
+            }, delay * 1000);
+          });
+          
+          container.appendChild(announcementsDiv);
+          
+          // Tampilkan counter dengan animasi
+          counterNumber.textContent = data.count;
+          counter.style.display = 'block';
+          counter.style.animation = 'fadeIn 0.8s ease';
+          
+        } else {
+          // Jika tidak ada data
+          container.innerHTML = `
+            <div class="empty-state fade-in-up">
+              <div class="empty-state-icon">📢</div>
+              <h3>Belum Ada Pengumuman</h3>
+              <p>Saat ini tidak ada pengumuman yang tersedia.</p>
+              <p><small>Silakan cek kembali nanti atau hubungi admin prodi.</small></p>
+              <button onclick="loadAnnouncements()" class="refresh-btn">
+                <span>🔄</span> Refresh
+              </button>
+            </div>
+          `;
+        }
+        
+      } catch (error) {
+        console.error('Error loading announcements:', error);
+        
+        loadingState.style.display = 'none';
+        container.innerHTML = `
+          <div class="error-state fade-in-up">
+            <div class="error-icon">⚠️</div>
+            <h3>Gagal Memuat Data</h3>
+            <p>Terjadi kesalahan saat mengambil data pengumuman.</p>
+            <p><small>${escapeHtml(error.message)}</small></p>
+            <button onclick="loadAnnouncements()" class="refresh-btn">
+              <span>🔄</span> Coba Lagi
+            </button>
+          </div>
+        `;
+      }
+    }
+    
+    // Fitur pencarian pengumuman (opsional)
+    function setupSearch() {
+      const searchInput = document.createElement('input');
+      searchInput.type = 'text';
+      searchInput.placeholder = 'Cari pengumuman...';
+      searchInput.className = 'search-input';
+      searchInput.style.cssText = `
+        width: 100%;
+        padding: 12px 20px;
+        margin: 20px 0;
+        border: 2px solid var(--border-color);
+        border-radius: 30px;
+        background: var(--bg-color);
+        color: var(--text-color);
+        font-size: 1em;
+        transition: all 0.3s ease;
+      `;
+      
+      searchInput.addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase().trim();
+        filterAnnouncements(searchTerm);
+      });
+      
+      // Tambahkan search bar ke card
+      const card = document.querySelector('.card');
+      const sectionHeader = card.querySelector('.section-header');
+      if (sectionHeader) {
+        sectionHeader.insertAdjacentElement('afterend', searchInput);
+      }
+    }
+    
+    // Filter pengumuman berdasarkan pencarian
+    function filterAnnouncements(searchTerm) {
+      const announcements = document.querySelectorAll('.announcement-item');
+      let visibleCount = 0;
+      
+      announcements.forEach(item => {
+        const title = item.querySelector('.announcement-title').textContent.toLowerCase();
+        const content = item.querySelector('.announcement-content').textContent.toLowerCase();
+        
+        const isVisible = title.includes(searchTerm) || content.includes(searchTerm);
+        item.style.display = isVisible ? 'block' : 'none';
+        
+        if (isVisible) {
+          visibleCount++;
+          item.style.animation = 'fadeInUp 0.5s ease';
+        }
+      });
+      
+      // Update counter
+      const counterNumber = document.getElementById('counter-number');
+      if (counterNumber) {
+        counterNumber.textContent = visibleCount;
+      }
+    }
+    
+    // Initialize saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load pengumuman pertama kali
+      loadAnnouncements();
+      
+      // Setup pencarian (opsional)
+      setTimeout(() => {
+        setupSearch();
+      }, 500);
+      
+      // Auto-refresh setiap 2 menit
+      setInterval(loadAnnouncements, 120000);
+    });
+    
+    // Expose function untuk refresh manual
+    window.refreshAnnouncements = loadAnnouncements;
+  </script>
+  
+  <script src="script.js"></script>
+</body>
+</html>

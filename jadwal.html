@@ -1,0 +1,74 @@
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="16x16 32x32" href="gambar7.png"> <!-- Relative path, PNG type, sizes standard -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>SIMA 2024D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo">SIMA 2024D</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="tentang.html">Tentang</a></li>
+          <!-- Dropdown "Aktivitas" – Gabungan Jadwal, Pengumuman, Galeri, Anggota Kelas -->
+          <li class="dropdown">
+            <a href="#" class="dropdown-toggle">Aktivitas</a>
+            <ul class="dropdown-menu">
+              <li><a href="jadwal.html"class="active">Jadwal Kuliah</a></li>
+              <li><a href="pengumuman.html">Pengumuman</a></li>
+              <li><a href="galeri.html">Galeri</a></li>
+              <li><a href="anggota.html">Anggota Kelas</a></li>
+              <li><a href="task.html">My Task List</a></li>
+            </ul>
+          </li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="kontak.html">Kontak</a></li>
+        </ul>
+      </nav>
+      <button class="mode-toggle" id="mode-toggle" onclick="toggleMode()">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card fade-in">
+      <h2>Jadwal Kuliah</h2>
+      <div class="search-filter">
+        <input type="text" id="search-jadwal" placeholder="Cari mata kuliah atau dosen (contoh: Basis Data)...">
+        <select id="filter-hari">
+          <option value="">Semua Hari</option>
+          <option value="Senin">Senin</option>
+          <option value="Selasa">Selasa</option>
+          <option value="Rabu">Rabu</option>
+          <option value="Kamis">Kamis</option>
+          <option value="Jumat">Jumat</option>
+        </select>
+      </div>
+      
+      <table id="tabel-jadwal">
+        <thead>
+          <tr>
+            <th>Hari</th><th>Jam</th><th>Mata Kuliah</th><th>Dosen</th><th>Ruang</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Tbody akan dirender dinamis via JS (12 item full dari jadwalData) -->
+        </tbody>
+      </table>
+      <p>Total MK: <span id="total-mk">12</span></p>
+      <p><em>Catatan: Jadwal dapat berubah. Cek pengumuman untuk update.</em></p>
+      <button onclick="exportJadwal()">Ekspor CSV</button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Prodi Manajemen Informatika – UNESA.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
